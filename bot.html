@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Bot — Version 2</title>
+  <link rel="stylesheet" href="a.css" />
+</head>
+<body>
+  <!-- START POPUP -->
+  <div id="startPopup" class="popup">
+    <h1>Welcome to Quiz Bot</h1>
+    <label for="nameInput">Your name</label>
+    <input id="nameInput" type="text" placeholder="e.g. Akash Kumar" />
+
+    <label for="categorySelect">Choose category</label>
+    <select id="categorySelect">
+      <option value="coding">Coding (Computer)</option>
+      <option value="math">Math (local)</option>
+      <option value="science">Science</option>
+      <option value="general">General Knowledge</option>
+    </select>
+
+    <label for="difficultySelect">Difficulty</label>
+    <select id="difficultySelect">
+      <option value="any">Any</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <div class="popup-actions">
+      <button id="startBtn" class="btn">Start Quiz</button>
+    </div>
+
+    <p class="hint">Questions are preloaded for instant next-question experience. Works better on slow nets.</p>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app" style="display:none;">
+    <header class="header">
+      <div>
+        <h2>AI Quiz Bot</h2>
+        <div class="subtitle">Welcome, <span id="playerName">Guest</span></div>
+      </div>
+      <div class="meta">
+        <div>Score: <strong id="score">0</strong></div>
+        <div>Q: <strong id="qNum">0</strong></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="status" class="status"></div>
+      <section class="card">
+        <div class="card-top">
+          <div id="categoryLabel" class="categoryLabel">Category</div>
+          <div id="progressLabel" class="progressLabel">Q0</div>
+        </div>
+        <div id="questionBox" class="questionBox">Question will appear here</div>
+        <div id="answers" class="answers"></div>
+        <div class="timer-row">
+          <div class="timer-left">Time left: <span id="timeText">60</span>s</div>
+          <div class="timer-bar"><div id="timerFill"></div></div>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="skipBtn" class="control-btn">Skip</button>
+        <button id="endBtn" class="control-btn danger">End Quiz</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      🔌 Powered by
+      <a href="https://instagram.com/yourmainid" target="_blank" class="footer-link"><span class="g1">Akash</span><span class="g2">Kumar</span></a> |
+      <a href="https://instagram.com/projectid" target="_blank" class="footer-link">@Quiz_Bot</a>
+    </footer>
+  </div>
+
+  <div id="netWarning" class="netWarning" style="display:none;">⚠ You are offline — using preloaded questions if available</div>
+
+ 
+  <script src="bot.js"></script>
+</body>
+</html>

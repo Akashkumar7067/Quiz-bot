@@ -1,0 +1,84 @@
+/* style.css - Version 2 (premium look) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; margin:0; padding:0; }
+html,body { height:100%; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg,#071032 0%, #1e3a8a 100%); color:#eef2ff; }
+
+.popup {
+  width: 100%; max-width:420px; margin:40px auto; padding:22px; border-radius:14px;
+  background: rgba(255,255,255,0.03); box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  text-align:left;
+}
+.popup h1 { font-size:1.4rem; margin-bottom:8px; color:#fff; }
+.popup label { display:block; margin-top:10px; color:#b0d3f3; font-size:0.9rem; }
+.popup input, .popup select {
+  width:100%; padding:10px; margin-top:8px; border-radius:8px; border:none; outline:none;
+  background: rgba(255,255,255,0.02); color:#777373;
+}
+.popup .btn { margin-top:14px; width:100%; padding:12px; border-radius:10px; border:none; cursor:pointer;
+  background: linear-gradient(90deg,#06b6d4,#7c3aed); color:#021; font-weight:700; }
+.popup .hint { margin-top:10px; color:#cde8ff; font-size:13px; opacity:0.9; }
+
+/* app layout */
+.app { max-width: 900px; margin: 24px auto; padding: 12px; }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.header h2 { margin-bottom:4px; }
+.subtitle { color:#cfe8ff; font-size:0.95rem; }
+.meta { text-align:right; }
+.meta strong { color:#7fffd4; }
+
+/* status */
+.status { text-align:center; height:26px; margin-bottom:10px; font-weight:700; color:#fff; }
+
+/* card */
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+.card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.categoryLabel { color:#ffd166; font-style:italic; }
+.progressLabel { color:#a7f3d0; font-weight:700; }
+
+/* question box */
+.questionBox { min-height:90px; background: rgba(255,255,255,0.02); padding:14px; border-radius:10px; margin-bottom:14px;
+  font-size:1.05rem; line-height:1.5; box-shadow: inset 0 6px 14px rgba(0,0,0,0.5); }
+
+/* answers */
+.answers { display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+.answers button {
+  text-align:left; padding:12px 14px; border-radius:10px; border:none; cursor:pointer;
+  background: rgba(255,255,255,0.04); color:#fff; transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+}
+.answers button:hover { transform: translateY(-3px); }
+.answers button.disabled { opacity:0.6; cursor:not-allowed; }
+
+/* correct / wrong */
+.answers button.correct { background: linear-gradient(90deg,#16a34a,#34d399); color:#021; box-shadow: 0 10px 30px rgba(16,185,129,0.12); }
+.answers button.wrong { background: linear-gradient(90deg,#ef4444,#f97316); color:#fff; box-shadow: 0 10px 30px rgba(239,68,68,0.12); }
+
+/* timer */
+.timer-row { display:flex; align-items:center; gap:12px; margin-top:6px; }
+.timer-left { width:130px; font-weight:700; color:#f3f4f6; }
+.timer-bar { flex:1; height:10px; background: rgba(255,255,255,0.04); border-radius:6px; overflow:hidden; }
+#timerFill { width:100%; height:100%; background: linear-gradient(90deg,#34d399,#06b6d4); transition: width linear; }
+
+/* controls */
+.controls { display:flex; gap:12px; justify-content:center; margin-top:14px; }
+.control-btn { padding:10px 14px; border-radius:8px; border:none; cursor:pointer; background: linear-gradient(90deg,#06b6d4,#7c3aed); color:#021; font-weight:700; }
+.control-btn.danger { background: linear-gradient(90deg,#ef4444,#f97316); color:#fff; }
+
+/* footer */
+.footer { position:fixed; bottom:10px; left:0; width:100%; text-align:center; color:#fff; font-weight:700; }
+
+/* network warning */
+.netWarning {
+  position: fixed; bottom: 80px; right: 18px;
+  background: #ef4444; color: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* responsive */
+@media (max-width:640px) {
+  .popup { margin:20px; }
+  .timer-left { width:95px; font-size:0.95rem; }
+  .questionBox { font-size:0.98rem; min-height:74px; }
+}
